@@ -241,7 +241,7 @@ function selectOption8(option) {
 function submitChoice8() {
     if (!selectedOption8) return;
     const res = document.getElementById("resultMessage8");
-    res.innerHTML = "Với anh chỉ cần bố nó tên HÒA<br>mẹ nó tên Hương là được!!!!";
+    res.innerHTML = "Với anh chỉ cần bố nó tên HÒA<br>mẹ nó tên TÂM ANH là được!!!!";
     res.className = "result-message";
     res.classList.remove("hidden");
     document.getElementById("nextBtn8").classList.remove("hidden");
