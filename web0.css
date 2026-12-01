@@ -332,7 +332,7 @@ h3 {
     height: auto;
     transform-origin: bottom center;
     position: relative;
-    bottom: 175px; /* Giảm từ 250px xuống để dịch 2 đầu xuống dưới một chút */
+    bottom: 250px; /* Giảm từ 250px xuống để dịch 2 đầu xuống dưới một chút */
     z-index: 100;
 }
 
