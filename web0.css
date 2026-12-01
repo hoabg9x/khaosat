@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sigmar One', cursive !important;
+}
+
+body {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    width: 100vw;
+    background-image: url('có.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+body.bg-page2 {
+    background-image: url('có1.png');
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Khung cuộn trang linh hoạt theo chiều dọc */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Đổi từ space-between thành center để dồn mọi thứ vào giữa */
+    align-items: center;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    padding: 20px 15px; /* Cân đối lại lề trên dưới */
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 15px; /* Tạo khoảng cách đều giữa các phần tử */
+}
+
+.content-block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* --- TRANG 1 --- */
+h1 {
+    font-size: clamp(1rem, 4.5vw, 1.4rem);
+    line-height: 1.3;
+    color: #000;
+}
+
+.highlight {
+    color: #6a1b9a;
+}
+
+h2 {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    color: #000;
+    margin: 8px 0 4px 0;
+    letter-spacing: 1px;
+}
+
+h3 {
+    font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+    line-height: 1.3;
+    color: #000;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.start-button {
+    background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+    color: #ff5252;
+    font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+    padding: 8px 30px;
+    border-radius: 16px;
+    border: 3px solid #000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    margin: 12px 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+.start-button:active {
+    transform: scale(0.95);
+}
+
+/* --- TIÊU ĐỀ & KHUNG TƯƠNG TÁC CHUNG --- */
+.question-title {
+    font-size: clamp(0.95rem, 4.2vw, 1.25rem);
+    font-weight: 900;
+    color: #000000;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    width: 100%;
+    word-break: break-word;
+}
+
+.options-group, .input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.option-btn {
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+    font-weight: 900;
+    color: #000000;
+    text-transform: uppercase;
+    width: 180px;
+    padding: 6px 0;
+    background-color: transparent;
+    border: 2px solid #000000;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.option-btn:active {
+    transform: scale(0.95);
+}
+
+.option-btn.active-red {
+    background-color: #ff3b30 !important;
+    color: #ffffff !important;
+    border-color: #d70000 !important;
+}
+
+.input-label {
+    font-size: clamp(0.9rem, 3.6vw, 1.05rem);
+    font-weight: 900;
+    color: #000000;
+    text-transform: uppercase;
+}
+
+.custom-input {
+    width: 100%;
+    max-width: 280px;
+    height: 40px;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 12px;
+    font-size: 1rem;
+    text-align: center;
+    color: #000000;
+    outline: none;
+    padding: 0 8px;
+}
+
+.enter-btn, .next-btn {
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+    font-weight: 900;
+    color: #000000;
+    text-transform: uppercase;
+    padding: 6px 24px;
+    background-color: #fde8cd;
+    border: 2px solid #000000;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: transform 0.1s ease;
+}
+
+.enter-btn:active:not(:disabled), .next-btn:active {
+    transform: scale(0.95);
+    background-color: #f3d4b0;
+}
+
+.enter-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.result-message {
+    font-size: clamp(0.9rem, 3.6vw, 1.1rem);
+    font-weight: 900;
+    color: #000000;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.result-message.text-love {
+    color: #ff4d6d !important;
+}
+
+/* TRANG 5 - DANH SÁCH MÓN QUÀ */
+.gift-ranking-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gift-list {
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.gift-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gift-label {
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
+    font-weight: 900;
+    color: #000000;
+}
+
+.gift-rank-input {
+    width: 44px;
+    height: 36px;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 900;
+    text-align: center;
+    color: #000000;
+    outline: none;
+}
+
+.note-text {
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+    font-weight: 600;
+    color: #000000;
+    margin-top: 4px;
+}
+
+/* TRANG 12 */
+.final-title {
+    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+    font-weight: 900;
+    color: #000000;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.final-subtitle {
+    font-size: clamp(0.9rem, 3.8vw, 1.1rem);
+    font-weight: 900;
+    color: #000000;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+/* KHUNG 2 ĐẦU HÌNH BÊN DƯỚI */
+.page2-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.heads-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.head-img {
+    width: clamp(65px, 18vw, 95px);
+    height: auto;
+    transform-origin: bottom center;
+}
+
+@keyframes swayLeft {
+    0% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+    100% { transform: rotate(-8deg); }
+}
+
+@keyframes swayRight {
+    0% { transform: rotate(8deg); }
+    50% { transform: rotate(-8deg); }
+    100% { transform: rotate(8deg); }
+}
+
+.head-left {
+    animation: swayLeft 1.4s infinite ease-in-out;
+}
+
+.head-right {
+    animation: swayRight 1.4s infinite ease-in-out;
+}
+/* KHUNG 2 ĐẦU HÌNH BÊN DƯỚI - GHIM CỐ ĐỊNH Ở ĐÁY MÀN HÌNH */
+.page2-container {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 99;
+    pointer-events: none; /* Tránh cản trở thao tác bấm vào các nút bên dưới nếu có */
+}
+
+.heads-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.head-img {
+    width: clamp(60px, 16vw, 85px);
+    height: auto;
+    transform-origin: bottom center;
+    position: relative;
+    bottom: 175px; /* Giảm từ 250px xuống để dịch 2 đầu xuống dưới một chút */
+    z-index: 100;
+}
+
+/* Thêm khoảng trống ở đáy page-wrapper để nội dung không bị 2 đầu hình che khuất */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    padding: 80px 15px 30px 15px; /* Tăng khoảng cách phía trên từ 20px lên 80px */
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+.question-title {
+    font-size: clamp(0.95rem, 4.2vw, 1.25rem);
+    font-weight: 900;
+    color: #000000;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.35;
+    margin-top: 60px; /* Đẩy tiêu đề và toàn bộ khối nội dung bên dưới dịch xuống */
+    margin-bottom: 12px;
+    width: 100%;
+    word-break: break-word;
+}
+/* Đẩy nội dung Trang 1 xuống chính giữa khung hình theo chiều dọc */
+#page1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh; /* Điều chỉnh độ cao này lớn nhỏ tùy ý để nội dung dịch lên/xuống */
+    text-align: center;
+}
+#page12 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh; /* Điều chỉnh độ cao này lớn nhỏ tùy ý để nội dung dịch lên/xuống */
+    text-align: center;
+}
