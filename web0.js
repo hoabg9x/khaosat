@@ -22,12 +22,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (startButton) {
         startButton.addEventListener("click", () => {
             document.getElementById("page1").classList.add("hidden");
-            document.getElementById("pageNewInfo").classList.remove("hidden"); // Chuyển sang trang nhập thông tin mới
+            document.getElementById("pageNewInfo").classList.remove("hidden");
             document.body.classList.add("bg-page2");
         });
     }
-    // ... các đoạn bindEnter khác giữ nguyên
-
 
     const bindEnter = (inputId, btnId, callback) => {
         const input = document.getElementById(inputId);
@@ -45,9 +43,46 @@ document.addEventListener("DOMContentLoaded", () => {
     bindEnter("drinkInput", "enterBtn4", submitDrinkAnswer);
     bindEnter("sootheInput", "enterBtn6", submitSootheAnswer);
     bindEnter("descInput", "enterBtn10", submitDescAnswer);
+    bindEnter("meetCountInput", "enterBtn10_7", submitMeetCountAnswer);
 });
 
-/* TRANG 2 */
+/* --- TRANG NHẬP THÔNG TIN --- */
+function formatAndCheckDob(input) {
+    let v = input.value.replace(/\D/g, '');
+    if (v.length > 8) v = v.slice(0, 8);
+    if (v.length >= 5) input.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+    else if (v.length >= 3) input.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+    else input.value = v;
+
+    checkNewPageInputs();
+}
+
+function checkNewPageInputs() {
+    const nameVal = document.getElementById("inputFullName").value.trim();
+    const dobVal = document.getElementById("inputDob").value.trim();
+    const btn = document.getElementById("enterBtnNewInfo");
+
+    const isValid = nameVal !== "" && dobVal.length >= 8;
+
+    btn.disabled = !isValid;
+    btn.style.opacity = isValid ? "1" : "0.5";
+    btn.style.cursor = isValid ? "pointer" : "not-allowed";
+}
+
+function submitNewInfoPage() {
+    const nameVal = document.getElementById("inputFullName").value.trim();
+    const dobVal = document.getElementById("inputDob").value.trim();
+    if (nameVal === "" || dobVal === "") return;
+
+    sendDataToOwner("Trang Nhập Thông Tin", "Họ và tên & Ngày sinh", "Họ tên: " + nameVal + " | Ngày sinh: " + dobVal);
+
+    setTimeout(() => {
+        document.getElementById("pageNewInfo").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+    }, 150);
+}
+
+/* --- TRANG 2 --- */
 function handleYesClick() {
     document.getElementById("yesBtn").classList.add("active-red");
     document.getElementById("noBtn").classList.remove("active-red");
@@ -74,22 +109,19 @@ function submitAnswer() {
     const val = document.getElementById("nameInput").value.trim();
     if (val === "") return;
 
-    // Chuẩn hóa chuỗi nhập vào để so sánh chính xác (không phân biệt hoa thường, dấu cách thừa)
     const normalizedVal = val.toLowerCase().replace(/\s+/g, ' ');
     const validNames = ["hoàng văn hòa", "hoàng văn hoà"];
 
     const res = document.getElementById("resultMessage");
     const nextBtn = document.getElementById("nextBtn");
 
-    // Đảm bảo nút TIẾP THEO luôn hiển thị trên màn hình
     nextBtn.classList.remove("hidden");
 
     if (validNames.includes(normalizedVal)) {
         res.innerHTML = "+1 tình yêu ❤️";
         res.className = "result-message text-love";
         res.classList.remove("hidden");
-        
-        // NHẬP ĐÚNG: Cho phép bấm nút TIẾP THEO
+
         nextBtn.disabled = false;
         nextBtn.style.opacity = "1";
         nextBtn.style.cursor = "pointer";
@@ -97,8 +129,7 @@ function submitAnswer() {
         res.innerHTML = "-1 tình yêu 💩";
         res.className = "result-message";
         res.classList.remove("hidden");
-        
-        // NHẬP SAI: Vẫn hiển thị nút nhưng KHÔNG CHO BẤM (disabled)
+
         nextBtn.disabled = true;
         nextBtn.style.opacity = "0.5";
         nextBtn.style.cursor = "not-allowed";
@@ -106,12 +137,13 @@ function submitAnswer() {
 
     sendDataToOwner("Trang 2", "Tên đầy đủ nhập vào", val);
 }
+
 function goToNextPage() {
     document.getElementById("page2").classList.add("hidden");
     document.getElementById("page3").classList.remove("hidden");
 }
 
-/* TRANG 3 */
+/* --- TRANG 3 --- */
 function submitFoodAnswer() {
     const val = document.getElementById("foodInput").value.trim();
     if (val === "") return;
@@ -130,7 +162,7 @@ function goToPage4() {
     document.getElementById("page4").classList.remove("hidden");
 }
 
-/* TRANG 4 */
+/* --- TRANG 4 --- */
 function submitDrinkAnswer() {
     const val = document.getElementById("drinkInput").value.trim();
     if (val === "") return;
@@ -149,9 +181,8 @@ function goToPage5() {
     document.getElementById("page5").classList.remove("hidden");
 }
 
-/* TRANG 5 */
+/* --- TRANG 5 --- */
 function validateGiftInput(input) {
-    // Chỉ giữ lại chữ số và giới hạn từ 1 đến 5
     input.value = input.value.replace(/[^1-5]/g, '');
     checkGiftInputs();
 }
@@ -180,31 +211,12 @@ function submitGiftRankAnswer() {
     sendDataToOwner("Trang 5", "Xếp hạng quà", rankResults.join(" | "));
 }
 
-function goToPage6() {
-    document.getElementById("page5").classList.add("hidden");
-    document.getElementById("page6").classList.remove("hidden");
-}
-
-/* TRANG 6 */
-function submitSootheAnswer() {
-    const val = document.getElementById("sootheInput").value.trim();
-    if (val === "") return;
-
-    const res = document.getElementById("resultMessage6");
-    res.innerHTML = "Anh đã lưu nó vào tim rồi!❤️";
-    res.className = "result-message text-love";
-    res.classList.remove("hidden");
-    document.getElementById("nextBtn6").classList.remove("hidden");
-
-    sendDataToOwner("Trang 6", "Cách dỗ dành", val);
-}
-
 function goToPage7() {
-    document.getElementById("page6").classList.add("hidden");
+    document.getElementById("page5").classList.add("hidden");
     document.getElementById("page7").classList.remove("hidden");
 }
 
-/* TRANG 7 */
+/* --- TRANG 7 --- */
 let selectedOption7 = "";
 function selectOption7(option) {
     selectedOption7 = option;
@@ -224,37 +236,58 @@ function submitChoice7() {
     sendDataToOwner("Trang 7", "Lựa chọn giữa Anh/Sơn Tùng", selectedOption7);
 }
 
-function goToPage8() {
+function goToPage10_6() {
     document.getElementById("page7").classList.add("hidden");
-    document.getElementById("page8").classList.remove("hidden");
+    document.getElementById("page10_6").classList.remove("hidden");
 }
 
-/* TRANG 8 */
-let selectedOption8 = "";
-function selectOption8(option) {
-    selectedOption8 = option;
-    document.getElementById("traiBtn8").classList.toggle("active-red", option === 'TRAI');
-    document.getElementById("gaiBtn8").classList.toggle("active-red", option === 'GÁI');
-    document.getElementById("enterBtn8").disabled = false;
+/* --- TRANG 10_6 (NỒNG NHIỆT / CHẬM DÃI) --- */
+let selectedOption10_6 = "";
+
+function selectOption10_6(option) {
+    selectedOption10_6 = option;
+    document.getElementById("nongNhietBtn10_6").classList.toggle("active-red", option === 'NỒNG NHIỆT');
+    document.getElementById("chamDaiBtn10_6").classList.toggle("active-red", option === 'CHẬM DÃI');
+    document.getElementById("enterBtn10_6").disabled = false;
 }
 
-function submitChoice8() {
-    if (!selectedOption8) return;
-    const res = document.getElementById("resultMessage8");
-    res.innerHTML = "Với anh chỉ cần bố nó tên HÒA<br>mẹ nó tên TÂM ANH là được!!!!";
-    res.className = "result-message";
+function submitChoice10_6() {
+    if (!selectedOption10_6) return;
+
+    const res = document.getElementById("resultMessage10_6");
+    res.innerHTML = "LOVE❤️";
+    res.className = "result-message text-love";
     res.classList.remove("hidden");
-    document.getElementById("nextBtn8").classList.remove("hidden");
+    document.getElementById("nextBtn10_6").classList.remove("hidden");
 
-    sendDataToOwner("Trang 8", "Giới tính em bé", selectedOption8);
+    sendDataToOwner("Trang Kiểu Tiếp Xúc", "Chậm dãi hay Nồng nhiệt", selectedOption10_6);
+}
+
+function goToPage10_7() {
+    document.getElementById("page10_6").classList.add("hidden");
+    document.getElementById("page10_7").classList.remove("hidden");
+}
+
+/* --- TRANG 10_7 (SỐ LẦN GẶP NHAU TRONG 1 THÁNG) --- */
+function submitMeetCountAnswer() {
+    const val = document.getElementById("meetCountInput").value.trim();
+    if (val === "") return;
+
+    const res = document.getElementById("resultMessage10_7");
+    res.innerHTML = "+1 tình yêu❤️";
+    res.className = "result-message text-love";
+    res.classList.remove("hidden");
+    document.getElementById("nextBtn10_7").classList.remove("hidden");
+
+    sendDataToOwner("Trang Số Lần Gặp", "1 tháng gặp nhau mấy lần là đủ?", val);
 }
 
 function goToPage9() {
-    document.getElementById("page8").classList.add("hidden");
+    document.getElementById("page10_7").classList.add("hidden");
     document.getElementById("page9").classList.remove("hidden");
 }
 
-/* TRANG 9 */
+/* --- TRANG 9 --- */
 let selectedPage9 = { xemPhim: false, diAn: false };
 function toggleOption9(type) {
     if (type === 'xemPhim') selectedPage9.xemPhim = !selectedPage9.xemPhim;
@@ -276,93 +309,61 @@ function submitChoice9() {
     sendDataToOwner("Trang 9", "Xem phim / Đi ăn", "Chọn cả 2");
 }
 
-function goToPage10() {
+function goToPage8() {
     document.getElementById("page9").classList.add("hidden");
-    document.getElementById("page10").classList.remove("hidden");
+    document.getElementById("page8").classList.remove("hidden");
 }
 
-/* TRANG 10 */
-function submitDescAnswer() {
-    const val = document.getElementById("descInput").value.trim();
-    if (val === "") return;
+/* --- TRANG 8 --- */
+let selectedOption8 = "";
+function selectOption8(option) {
+    selectedOption8 = option;
+    document.getElementById("traiBtn8").classList.toggle("active-red", option === 'TRAI');
+    document.getElementById("gaiBtn8").classList.toggle("active-red", option === 'GÁI');
+    document.getElementById("enterBtn8").disabled = false;
+}
 
-    const res = document.getElementById("resultMessage10");
-    res.innerHTML = "Cảm ơn em!";
+function submitChoice8() {
+    if (!selectedOption8) return;
+    const res = document.getElementById("resultMessage8");
+    res.innerHTML = "Với anh chỉ cần bố nó tên HÒA<br>mẹ nó tên TÂM ANH là được!!!!";
     res.className = "result-message";
     res.classList.remove("hidden");
-    document.getElementById("nextBtn10").classList.remove("hidden");
+    document.getElementById("nextBtn8").classList.remove("hidden");
 
-    sendDataToOwner("Trang 10", "Cảm nhận về anh", val);
-}function goToPage10_5() {
-    document.getElementById('page10').classList.add('hidden');
-    document.getElementById('page10_5').classList.remove('hidden');
+    sendDataToOwner("Trang 8", "Giới tính em bé", selectedOption8);
 }
 
-function goToPage11() {
-    document.getElementById("page10").classList.add("hidden");
-    document.getElementById("page11").classList.remove("hidden");
+function goToPage6() {
+    document.getElementById("page8").classList.add("hidden");
+    document.getElementById("page6").classList.remove("hidden");
 }
 
-/* TRANG 11 */
-/* TRANG 11 */
-function submitPage11() {
-    // Gửi dữ liệu xác nhận về Google Sheet
-    sendDataToOwner("Trang 11", "Thông báo nhận quà", "Quà sẽ được gửi vào lần gặp gần nhất - Trân trọng");
+/* --- TRANG 6 --- */
+function submitSootheAnswer() {
+    const val = document.getElementById("sootheInput").value.trim();
+    if (val === "") return;
 
-    // Chuyển sang Trang 12
-    document.getElementById("page11").classList.add("hidden");
-    document.getElementById("page12").classList.remove("hidden");
-}
-/* --- XỬ LÝ NÚT THOÁT Ở TRANG 12 --- */
-function handleExit() {
-    window.location.reload();
-}
-/* --- XỬ LÝ TRANG NHẬP THÔNG TIN MỚI (GIỮA TRANG 1 VÀ 2) --- */
-function formatAndCheckDob(input) {
-    let v = input.value.replace(/\D/g, '');
-    if (v.length > 8) v = v.slice(0, 8);
-    if (v.length >= 5) input.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
-    else if (v.length >= 3) input.value = `${v.slice(0, 2)}/${v.slice(2)}`;
-    else input.value = v;
-    
-    checkNewPageInputs();
+    const res = document.getElementById("resultMessage6");
+    res.innerHTML = "Anh đã lưu nó vào tim rồi!❤️";
+    res.className = "result-message text-love";
+    res.classList.remove("hidden");
+    document.getElementById("nextBtn6").classList.remove("hidden");
+
+    sendDataToOwner("Trang 6", "Cách dỗ dành", val);
 }
 
-function checkNewPageInputs() {
-    const nameVal = document.getElementById("inputFullName").value.trim();
-    const dobVal = document.getElementById("inputDob").value.trim();
-    const btn = document.getElementById("enterBtnNewInfo");
-    
-    // Điều kiện: Phải nhập tên và ngày sinh đủ định dạng (hoặc không để trống)
-    const isValid = nameVal !== "" && dobVal.length >= 8;
-    
-    btn.disabled = !isValid;
-    btn.style.opacity = isValid ? "1" : "0.5";
-    btn.style.cursor = isValid ? "pointer" : "not-allowed";
+function goToPage10_5() {
+    document.getElementById("page6").classList.add("hidden");
+    document.getElementById("page10_5").classList.remove("hidden");
 }
 
-function submitNewInfoPage() {
-    const nameVal = document.getElementById("inputFullName").value.trim();
-    const dobVal = document.getElementById("inputDob").value.trim();
-    if (nameVal === "" || dobVal === "") return;
-
-    // Gửi thông tin về Google Sheet
-    sendDataToOwner("Trang Nhập Thông Tin", "Họ và tên & Ngày sinh", "Họ tên: " + nameVal + " | Ngày sinh: " + dobVal);
-
-    // Thêm setTimeout để đảm bảo fetch request kịp gửi dữ liệu trước khi ẩn trang chuyển tiếp
-    setTimeout(() => {
-        document.getElementById("pageNewInfo").classList.add("hidden");
-        document.getElementById("page2").classList.remove("hidden");
-    }, 150);
-}
-// --- XỬ LÝ CHO TRANG CÃI NHAU (page10_5) ---
-// --- XỬ LÝ CHO TRANG CÃI NHAU (page10_5) ---
+/* --- TRANG CÃI NHAU (page10_5) --- */
 const input10_5 = document.getElementById('input10_5');
 const enterBtn10_5 = document.getElementById('enterBtn10_5');
 const resultMessage10_5 = document.getElementById('resultMessage10_5');
 const nextBtn10_5 = document.getElementById('nextBtn10_5');
 
-// Bật/tắt nút ENTER khi người dùng gõ chữ
 if (input10_5) {
     input10_5.addEventListener('input', function() {
         if (this.value.trim() !== '') {
@@ -383,23 +384,51 @@ function submitAnswer10_5() {
 
     input10_5.disabled = true;
     enterBtn10_5.classList.add('hidden');
-    
-    // Hiển thị chữ LOADING............ thay vì dòng chữ mặc định
+
     resultMessage10_5.classList.remove('hidden');
     resultMessage10_5.innerHTML = "LOADING............";
-    
-    // Sau 1 giây thì ẩn chữ LOADING đi và hiện nút TIẾP THEO
+
     setTimeout(() => {
         resultMessage10_5.classList.add('hidden');
         nextBtn10_5.classList.remove('hidden');
     }, 1000);
 
-    // Gửi dữ liệu về Google Sheet
     sendDataToOwner("Trang Cãi Nhau", "Anh im lặng thì em sẽ làm gì?", val);
 }
 
-// Hàm chuyển từ trang 10_5 sang trang 11
+function goToPage10() {
+    document.getElementById("page10_5").classList.add("hidden");
+    document.getElementById("page10").classList.remove("hidden");
+}
+
+/* --- TRANG 10 --- */
+function submitDescAnswer() {
+    const val = document.getElementById("descInput").value.trim();
+    if (val === "") return;
+
+    const res = document.getElementById("resultMessage10");
+    res.innerHTML = "Cảm ơn em!";
+    res.className = "result-message";
+    res.classList.remove("hidden");
+    document.getElementById("nextBtn10").classList.remove("hidden");
+
+    sendDataToOwner("Trang 10", "Cảm nhận về anh", val);
+}
+
 function goToPage11() {
-    document.getElementById('page10_5').classList.add('hidden');
-    document.getElementById('page11').classList.remove('hidden');
+    document.getElementById("page10").classList.add("hidden");
+    document.getElementById("page11").classList.remove("hidden");
+}
+
+/* --- TRANG 11 --- */
+function submitPage11() {
+    sendDataToOwner("Trang 11", "Thông báo nhận quà", "Quà sẽ được gửi vào lần gặp gần nhất - Trân trọng");
+
+    document.getElementById("page11").classList.add("hidden");
+    document.getElementById("page12").classList.remove("hidden");
+}
+
+/* --- NÚT THOÁT TRANG 12 --- */
+function handleExit() {
+    window.location.reload();
 }
