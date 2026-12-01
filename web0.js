@@ -101,7 +101,6 @@ function handleNoClick() {
     res.className = "result-message";
     res.classList.remove("hidden");
     document.getElementById("nextBtn").classList.remove("hidden");
-
     sendDataToOwner("Trang 2", "Xác nhận biết tên", "Không");
 }
 
