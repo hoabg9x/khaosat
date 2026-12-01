@@ -167,7 +167,7 @@ function submitDrinkAnswer() {
     if (val === "") return;
 
     const res = document.getElementById("resultMessage4");
-    res.innerHTML = "Không ngon bằng em x2 :))";
+    res.innerHTML = "TUÂN LỆNH CÔNG CHÚA! :))";
     res.className = "result-message";
     res.classList.remove("hidden");
     document.getElementById("nextBtn4").classList.remove("hidden");
