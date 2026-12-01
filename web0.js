@@ -97,7 +97,7 @@ function handleNoClick() {
     document.getElementById("inputContainer").classList.add("hidden");
 
     const res = document.getElementById("resultMessage");
-    res.innerHTML = "Tôi biết em sẽ bấm không mà!<br>Em coi chừng tôi đó💩";
+    res.innerHTML = "Anh tên Hoàng Văn HÒA<br>sinh 21/07/1999<br>Yêu màu đen và yêu cả em :))";
     res.className = "result-message";
     res.classList.remove("hidden");
     document.getElementById("nextBtn").classList.remove("hidden");
