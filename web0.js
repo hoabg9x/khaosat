@@ -182,7 +182,7 @@ function goToPage5() {
 
 /* --- TRANG 5 --- */
 function validateGiftInput(input) {
-    input.value = input.value.replace(/[^1-5]/g, '');
+    input.value = input.value.replace(/[^1-6]/g, '');
     checkGiftInputs();
 }
 
